@@ -38,9 +38,17 @@ Only the GNN head differs; the pipeline, ratios and serving are identical.
 
 ## Files
 - `dpfgc.py` — pipeline; `box="consistent"|"he"` selects the head.
+- `fgc_solver.py` — vendored FGC solver (FGCS; pure numpy/scipy/torch, no local deps), so the FGC step is self-contained.
 - `run_dpfgc.py` — `--build` boxes + utility; `--attack` LSA leakage; `--box both`.
 - `consolidate_dpfgc.py` — join utility + leakage; split posterior vs feature channel; both boxes.
 - `results/dpfgc_utility.csv`, `results/attacks/{dpfgc,dpfgche}_attack_auc.csv`, `results/dpfgc_consolidated.csv`.
+
+## Dependencies
+Besides the vendored `fgc_solver.py`, DP-FGC reuses the sibling `GRID/` package:
+`GRID/MCC/mcc_boxes.py` (consistent box, loaders, splits), `GRID/attack/lsa/models.py`
+(He-faithful box + reference MLP), and `GRID/DP sparsification/_lsa_common.py` (the LSA
+attack runner). Keep `DPFGC/` and `GRID/` as siblings. The cora/citeseer Planetoid
+data is loaded via `GRID/attack/lsa` and is not committed (regenerates on first use).
 
 ## Run
 ```

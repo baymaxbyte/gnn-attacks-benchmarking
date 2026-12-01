@@ -51,7 +51,11 @@ import importlib.util
 def _load(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-FGC = _load("fgc_solver", os.path.join(BENCH, "FGC benchmarking", "fgc_solver.py"))
+# Prefer the vendored copy (makes DPFGC/ self-contained for the FGC solver); fall
+# back to the Benchmarking tree when running inside the full dev repo.
+_fgc_local = os.path.join(HERE, "fgc_solver.py")
+_fgc_path = _fgc_local if os.path.exists(_fgc_local) else os.path.join(BENCH, "FGC benchmarking", "fgc_solver.py")
+FGC = _load("fgc_solver", _fgc_path)
 
 # FGC hyperparameters: identical to the project's exp1 FGC box (comparability).
 FGC_PARAMS = dict(lam=0.001, alpha=1.0, gamma=0.001, beta=0.001)
